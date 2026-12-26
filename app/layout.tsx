@@ -62,9 +62,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`dark ${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="bg-[#020617] text-white antialiased overflow-x-hidden">
+      <body className="overflow-x-hidden">
         {children}
       </body>
     </html>

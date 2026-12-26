@@ -7,11 +7,11 @@ export default function Contact() {
       <div className="mx-auto max-w-5xl px-6">
 
         <h2 className="mb-5 text-center text-5xl font-bold">
-          Let's Connect
+          Let&apos;s Connect
         </h2>
 
         <p className="mx-auto mb-14 max-w-2xl text-center text-slate-400">
-          I'm currently looking for Full Stack Development opportunities,
+          I&apos;m currently looking for Full Stack Development opportunities,
           internships and exciting projects. Feel free to reach out!
         </p>
 

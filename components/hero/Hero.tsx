@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import AnimatedBackground from "./AnimatedBackground";
 import TechStack from "./TechStack";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ export default function Hero() {
           transition={{ duration: 0.6 }}
           className="mb-6 text-lg font-medium text-cyan-400"
         >
-          Hello 👋 I'm
+          Hello 👋 I&apos;m
         </motion.p>
 
         <motion.h1

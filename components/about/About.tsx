@@ -11,7 +11,7 @@ export default function About() {
         </h2>
 
         <p className="mx-auto mb-16 max-w-3xl text-center text-lg leading-8 text-slate-400">
-          I'm Nishtha Vatsa, a Full Stack Developer passionate
+          I&apos;m Nishtha Vatsa, a Full Stack Developer passionate
           about building scalable AI-powered web applications.
           I enjoy transforming ideas into responsive,
           user-friendly products while continuously exploring
