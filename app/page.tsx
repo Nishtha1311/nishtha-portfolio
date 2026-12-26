@@ -7,10 +7,12 @@ import FeaturedProjects from "@/components/projects/FeaturedProjects";
 import Certificates from "@/components/certificates/Certificates";
 import Contact from "@/components/contact/Contact";
 import Footer from "@/components/layout/Footer";
+import Splash from "@/components/layout/Splash";
 
 export default function Home() {
   return (
     <>
+      <Splash />
       <Navbar />
       <main>
         <Hero />
