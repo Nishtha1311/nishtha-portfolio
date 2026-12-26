@@ -5,14 +5,14 @@ import SectionHeading from "@/components/layout/SectionHeading";
 
 export default function FeaturedProjects() {
   return (
-    <section id="projects" className="py-20 md:py-28">
+    <section id="projects" className="py-20 md:py-24">
       <Container>
         <SectionHeading
-          title="Featured Projects"
-          subtitle="Full-stack apps I designed, built and deployed end to end."
+          title="Projects"
+          subtitle="Full-stack apps I designed, built and deployed end to end"
         />
 
-        <div className="grid gap-8">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (
             <ProjectCard key={project.title} project={project} index={i} />
           ))}
