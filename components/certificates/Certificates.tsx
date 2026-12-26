@@ -8,7 +8,7 @@ export default function Certificates() {
   return (
     <section id="certificates" className="py-20 md:py-28">
       <Container>
-        <SectionHeading eyebrow="04. Certificates" title="Training & Certificates" />
+        <SectionHeading title="Training & Certificates" />
 
         <ul className="grid gap-4 sm:grid-cols-2">
           {certificates.map((c) => (

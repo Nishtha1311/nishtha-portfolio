@@ -15,7 +15,7 @@ export default function About() {
   return (
     <section id="about" className="py-20 md:py-28">
       <Container>
-        <SectionHeading eyebrow="01. About" title="About Me" />
+        <SectionHeading title="About Me" />
 
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div>

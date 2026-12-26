@@ -8,9 +8,8 @@ export default function FeaturedProjects() {
     <section id="projects" className="py-20 md:py-28">
       <Container>
         <SectionHeading
-          eyebrow="03. Projects"
           title="Featured Projects"
-          description="Full-stack apps I designed, built and deployed end to end."
+          subtitle="Full-stack apps I designed, built and deployed end to end."
         />
 
         <div className="grid gap-8">

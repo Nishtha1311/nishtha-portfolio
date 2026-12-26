@@ -1,7 +1,7 @@
 "use client";
 
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { Menu } from "lucide-react";
+import { Menu, Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -10,95 +10,77 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import Container from "./Container";
 import { navLinks } from "@/data/navigation";
-import { socials } from "@/data/socials";
 
-function SocialIcons() {
+// Knob position and icon come from the .dark class, so server and client markup match.
+function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
   return (
-    <>
-      <a
-        href={socials.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="GitHub profile"
-        className="rounded-md p-1 text-muted-foreground transition hover:text-foreground"
-      >
-        <FaGithub size={20} />
-      </a>
-      <a
-        href={socials.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="LinkedIn profile"
-        className="rounded-md p-1 text-muted-foreground transition hover:text-foreground"
-      >
-        <FaLinkedin size={20} />
-      </a>
-    </>
+    <button
+      type="button"
+      aria-label="Toggle dark mode"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="relative h-6 w-12 shrink-0 rounded-full bg-muted transition-colors dark:bg-primary"
+    >
+      <span className="absolute left-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-white shadow transition-transform dark:translate-x-6">
+        <Sun aria-hidden="true" className="size-3.5 text-amber-500 dark:hidden" />
+        <Moon aria-hidden="true" className="hidden size-3.5 text-primary dark:block" />
+      </span>
+    </button>
   );
 }
 
 export default function Navbar() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 backdrop-blur-lg">
-      <Container className="flex h-16 items-center justify-between">
-        <a href="#home" className="rounded-md text-lg font-semibold tracking-tight">
-          Nishtha Vatsa<span className="text-primary">.</span>
+    <header className="fixed inset-x-0 top-0 z-50 bg-background/90 backdrop-blur">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+        <a href="#home" className="rounded-md text-2xl text-muted-foreground">
+          &lt;{" "}
+          <span className="font-script text-3xl text-primary">Nishtha Vatsa</span>{" "}
+          /&gt;
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-md text-sm text-muted-foreground transition hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <SocialIcons />
-          <Button asChild size="lg" className="ml-2 rounded-full px-4 font-semibold">
-            <a href={socials.resume} target="_blank" rel="noopener noreferrer">
-              Resume
-            </a>
-          </Button>
+        <div className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Main" className="flex items-center gap-7">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="rounded-md text-[15px] transition hover:text-primary"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <ThemeToggle />
         </div>
 
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
-              <Menu className="size-5" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="border-border p-6">
-            <SheetTitle className="text-lg font-semibold">Menu</SheetTitle>
-            <nav aria-label="Mobile" className="mt-4 flex flex-col gap-1">
-              {navLinks.map((link) => (
-                <SheetClose asChild key={link.href}>
-                  <a
-                    href={link.href}
-                    className="rounded-md px-2 py-3 text-base text-muted-foreground transition hover:bg-muted hover:text-foreground"
-                  >
-                    {link.label}
-                  </a>
-                </SheetClose>
-              ))}
-            </nav>
-            <div className="mt-4 flex items-center gap-3 px-2">
-              <SocialIcons />
-            </div>
-            <Button asChild size="lg" className="mt-2 rounded-full font-semibold">
-              <a href={socials.resume} target="_blank" rel="noopener noreferrer">
-                Resume
-              </a>
-            </Button>
-          </SheetContent>
-        </Sheet>
-      </Container>
+        <div className="flex items-center gap-3 lg:hidden">
+          <ThemeToggle />
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="Open menu">
+                <Menu className="size-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="p-6">
+              <SheetTitle className="text-lg font-semibold">Menu</SheetTitle>
+              <nav aria-label="Mobile" className="mt-4 flex flex-col gap-1">
+                {navLinks.map((link) => (
+                  <SheetClose asChild key={link.href}>
+                    <a
+                      href={link.href}
+                      className="rounded-md px-2 py-3 text-base transition hover:bg-muted hover:text-primary"
+                    >
+                      {link.label}
+                    </a>
+                  </SheetClose>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
     </header>
   );
 }

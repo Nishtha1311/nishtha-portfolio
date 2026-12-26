@@ -6,7 +6,7 @@ export default function Experience() {
   return (
     <section id="experience" className="py-20 md:py-28">
       <Container>
-        <SectionHeading eyebrow="02. Experience" title="Where I've Worked" />
+        <SectionHeading title="Where I've Worked" />
 
         <ol className="space-y-6">
           {experience.map((job) => (
