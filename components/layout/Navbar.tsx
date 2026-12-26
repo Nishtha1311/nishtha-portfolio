@@ -1,72 +1,104 @@
 "use client";
 
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import Container from "./Container";
+import { navLinks } from "@/data/navigation";
+import { socials } from "@/data/socials";
+
+function SocialIcons() {
+  return (
+    <>
+      <a
+        href={socials.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub profile"
+        className="rounded-md p-1 text-muted-foreground transition hover:text-foreground"
+      >
+        <FaGithub size={20} />
+      </a>
+      <a
+        href={socials.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn profile"
+        className="rounded-md p-1 text-muted-foreground transition hover:text-foreground"
+      >
+        <FaLinkedin size={20} />
+      </a>
+    </>
+  );
+}
 
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-slate-800 bg-black/80 backdrop-blur-lg text-white">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 backdrop-blur-lg">
+      <Container className="flex h-16 items-center justify-between">
+        <a href="#home" className="rounded-md text-lg font-semibold tracking-tight">
+          Nishtha Vatsa<span className="text-primary">.</span>
+        </a>
 
-        {/* Logo */}
-        <h1 className="text-2xl font-bold">
-          Nishtha <span className="text-cyan-400">Portfolio</span>
-        </h1>
+        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-md text-sm text-muted-foreground transition hover:text-foreground"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
-        {/* Navigation */}
-        <div className="hidden items-center gap-8 md:flex">
-  <a href="#about" className="hover:text-cyan-400 transition">
-    About
-  </a>
-
-  <a href="#projects" className="hover:text-cyan-400 transition">
-    Projects
-  </a>
-
-  <a href="#certificates" className="hover:text-cyan-400 transition">
-    Certificates
-  </a>
-
-  <a href="#contact" className="hover:text-cyan-400 transition">
-    Contact
-  </a>
-</div>
-
-        {/* Right Side */}
-        <div className="hidden items-center gap-5 md:flex">
-
-          <a
-            href="https://github.com/Nishtha1311"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaGithub
-              size={22}
-              className="hover:text-cyan-400 transition"
-            />
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/nishtha-vatsa"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaLinkedin
-              size={22}
-              className="hover:text-cyan-400 transition"
-            />
-          </a>
-
-          <a
-            href="/resume/Nishtha_Resume.pdf"
-            download
-            className="rounded-full bg-cyan-500 px-5 py-2 font-semibold transition hover:bg-cyan-400"
-          >
-            Resume
-          </a>
-
+        <div className="hidden items-center gap-3 md:flex">
+          <SocialIcons />
+          <Button asChild size="lg" className="ml-2 rounded-full px-4 font-semibold">
+            <a href={socials.resume} target="_blank" rel="noopener noreferrer">
+              Resume
+            </a>
+          </Button>
         </div>
 
-      </div>
-    </nav>
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+              <Menu className="size-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="border-border p-6">
+            <SheetTitle className="text-lg font-semibold">Menu</SheetTitle>
+            <nav aria-label="Mobile" className="mt-4 flex flex-col gap-1">
+              {navLinks.map((link) => (
+                <SheetClose asChild key={link.href}>
+                  <a
+                    href={link.href}
+                    className="rounded-md px-2 py-3 text-base text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                  >
+                    {link.label}
+                  </a>
+                </SheetClose>
+              ))}
+            </nav>
+            <div className="mt-4 flex items-center gap-3 px-2">
+              <SocialIcons />
+            </div>
+            <Button asChild size="lg" className="mt-2 rounded-full font-semibold">
+              <a href={socials.resume} target="_blank" rel="noopener noreferrer">
+                Resume
+              </a>
+            </Button>
+          </SheetContent>
+        </Sheet>
+      </Container>
+    </header>
   );
 }
