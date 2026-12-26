@@ -1,84 +1,98 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import AnimatedBackground from "./AnimatedBackground";
-import TechStack from "./TechStack";
 import { Button } from "@/components/ui/button";
+import Container from "@/components/layout/Container";
+import { socials } from "@/data/socials";
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5, delay, ease: "easeOut" as const },
+});
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pt-16"
     >
       <AnimatedBackground />
 
-      <div className="mx-auto max-w-6xl px-6 text-center">
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-6 text-lg font-medium text-cyan-400"
-        >
-          Hello 👋 I&apos;m
+      <Container className="py-20">
+        <motion.p {...fadeUp(0)} className="font-mono text-sm text-primary">
+          Hi, my name is
         </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-6xl font-extrabold tracking-tight text-white md:text-8xl"
+          {...fadeUp(0.08)}
+          className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl"
         >
           Nishtha Vatsa
         </motion.h1>
 
-        <motion.h2
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.35 }}
-          className="mt-6 text-2xl font-semibold text-slate-200 md:text-3xl"
+        <motion.p
+          {...fadeUp(0.16)}
+          className="mt-3 text-2xl font-semibold text-muted-foreground sm:text-3xl md:text-4xl"
         >
           Full Stack Developer
-        </motion.h2>
+        </motion.p>
 
         <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-slate-400"
+          {...fadeUp(0.24)}
+          className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground"
         >
-          I build scalable full-stack applications powered by AI,
-          crafting seamless user experiences with React, Next.js,
-          Node.js, Express.js, MongoDB and modern cloud technologies.
+          I build secure, fast web apps, from multi-tenant SaaS APIs to
+          AI-powered tools, with React, Next.js, Node.js and TypeScript.
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="mt-12 flex flex-col justify-center gap-5 sm:flex-row"
+          {...fadeUp(0.32)}
+          className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
         >
-         <Button asChild>
-  <a href="#projects">
-    Explore Projects
-  </a>
-</Button>
-
+          <Button asChild size="lg" className="h-12 rounded-full px-6 text-base font-semibold">
+            <a href={socials.resume} target="_blank" rel="noopener noreferrer">
+              <FileText />
+              View Resume
+            </a>
+          </Button>
           <Button
+            asChild
             size="lg"
             variant="outline"
-            className="gap-2 rounded-full px-8 border-slate-600 bg-transparent text-white hover:bg-slate-800"
+            className="h-12 rounded-full px-6 text-base"
           >
-            Download Resume
-            <Download size={18} />
+            <a href="#contact">
+              Contact Me
+              <ArrowRight />
+            </a>
           </Button>
+
+          <div className="mt-2 flex items-center gap-2 sm:ml-3 sm:mt-0">
+            <a
+              href={socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="rounded-md p-2 text-muted-foreground transition hover:text-foreground"
+            >
+              <FaGithub size={22} />
+            </a>
+            <a
+              href={socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="rounded-md p-2 text-muted-foreground transition hover:text-foreground"
+            >
+              <FaLinkedin size={22} />
+            </a>
+          </div>
         </motion.div>
-
-        <TechStack />
-
-      </div>
+      </Container>
     </section>
   );
 }
