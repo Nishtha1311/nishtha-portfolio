@@ -12,7 +12,7 @@ const education = [
   },
   {
     school: "Lucknow Public School",
-    degree: "Class 12th",
+    degree: "Class 12th (CBSE)",
     dates: "2020 – 2022 · Lucknow",
     score: "Percentage: 92.4%",
     icon: School,
