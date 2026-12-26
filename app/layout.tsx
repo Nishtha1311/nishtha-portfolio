@@ -24,9 +24,8 @@ const title = "Nishtha Vatsa | Full Stack Developer";
 const description =
   "Full Stack Developer with 6 months of experience building multi-tenant SaaS apps and AI-powered tools with React, Next.js, Node.js, TypeScript and PostgreSQL.";
 
-// No metadataBase: on Vercel, Next.js uses the production URL for OG image links.
-// Set metadataBase: new URL("https://your-domain") here once you have a custom domain.
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nishtha-portfolio-gamma.vercel.app"),
   title,
   description,
   keywords: [
