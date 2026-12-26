@@ -71,7 +71,7 @@ export default function Hero() {
     <section id="home" className="flex min-h-[100svh] items-center pt-20">
       <Container className="grid items-center gap-14 py-16 lg:grid-cols-2">
         <div>
-          <h1 {...fadeUp(0)} className={`${anim} text-5xl font-bold leading-tight sm:text-6xl lg:text-[64px]`}>
+          <h1 {...fadeUp(0)} className={`${anim} text-5xl font-bold leading-tight sm:text-6xl lg:text-[52px] xl:text-6xl`}>
             Hi all, I&apos;m Nishtha{" "}
             <span aria-hidden="true" className="inline-block origin-[70%_70%] animate-[wave_2s_ease-in-out_1]">
               👋

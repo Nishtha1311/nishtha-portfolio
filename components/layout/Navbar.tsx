@@ -20,9 +20,9 @@ function ThemeToggle() {
       type="button"
       aria-label="Toggle dark mode"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="relative h-6 w-12 shrink-0 rounded-full bg-muted transition-colors dark:bg-primary"
+      className="relative h-6 w-12 shrink-0 rounded-full border border-border bg-muted transition-colors dark:bg-primary"
     >
-      <span className="absolute left-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-white shadow transition-transform dark:translate-x-6">
+      <span className="absolute left-px top-px grid size-5 place-items-center rounded-full bg-white shadow transition-transform dark:translate-x-6">
         <Sun aria-hidden="true" className="size-3.5 text-amber-500 dark:hidden" />
         <Moon aria-hidden="true" className="hidden size-3.5 text-primary dark:block" />
       </span>

@@ -15,14 +15,14 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(135deg, #020617 0%, #0f172a 60%, #083344 100%)",
-          color: "#f1f5f9",
+          background: "linear-gradient(135deg, #ffffff 0%, #f3ecfb 100%)",
+          color: "#000000",
         }}
       >
-        <div style={{ fontSize: 32, color: "#22d3ee" }}>Portfolio</div>
+        <div style={{ fontSize: 32, color: "#55198b" }}>Portfolio</div>
         <div style={{ fontSize: 88, fontWeight: 700, marginTop: 16 }}>Nishtha Vatsa</div>
-        <div style={{ fontSize: 44, color: "#94a3b8", marginTop: 12 }}>Full Stack Developer</div>
-        <div style={{ fontSize: 28, color: "#94a3b8", marginTop: 40 }}>
+        <div style={{ fontSize: 44, color: "#5f6368", marginTop: 12 }}>Full Stack Developer</div>
+        <div style={{ fontSize: 28, color: "#5f6368", marginTop: 40 }}>
           React · Next.js · Node.js · TypeScript · PostgreSQL
         </div>
       </div>
