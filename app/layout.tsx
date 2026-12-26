@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -12,45 +12,43 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Nishtha Vatsa | Full Stack Developer";
+const description =
+  "Full Stack Developer with 6 months of experience building multi-tenant SaaS apps and AI-powered tools with React, Next.js, Node.js, TypeScript and PostgreSQL.";
+
+// No metadataBase: on Vercel, Next.js uses the production URL for OG image links.
+// Set metadataBase: new URL("https://your-domain") here once you have a custom domain.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://your-portfolio.vercel.app"),
-
-  title: {
-    default: "Nishtha Portfolio",
-    template: "%s | Nishtha Portfolio",
-  },
-
-  description:
-    "Portfolio of Nishtha Vatsa — Full Stack Developer specializing in React, Next.js, Node.js, MongoDB, AI-powered web applications, and modern full-stack development.",
-
+  title,
+  description,
   keywords: [
     "Nishtha Vatsa",
-    "Portfolio",
     "Full Stack Developer",
-    "React Developer",
+    "React",
     "Next.js",
     "Node.js",
-    "MongoDB",
-    "JavaScript",
     "TypeScript",
-    "AI",
-    "MERN Stack",
+    "PostgreSQL",
+    "Prisma",
+    "MongoDB",
   ],
-
-  authors: [
-    {
-      name: "Nishtha Vatsa",
-    },
-  ],
-
+  authors: [{ name: "Nishtha Vatsa" }],
   creator: "Nishtha Vatsa",
-
   openGraph: {
-    title: "Nishtha Portfolio",
-    description:
-      "Full Stack Developer building AI-powered web applications.",
+    title,
+    description,
     type: "website",
+    siteName: "Nishtha Vatsa",
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#020617",
 };
 
 export default function RootLayout({
@@ -64,9 +62,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`dark ${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="overflow-x-hidden">
-        {children}
-      </body>
+      <body className="overflow-x-hidden">{children}</body>
     </html>
   );
 }
