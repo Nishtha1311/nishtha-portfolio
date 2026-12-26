@@ -50,7 +50,7 @@ export default function ProjectCard({
           alt=""
           fill
           sizes="(min-width: 1024px) 560px, 100vw"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+          className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </a>
 
