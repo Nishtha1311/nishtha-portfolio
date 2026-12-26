@@ -25,7 +25,7 @@ const description =
   "Full Stack Developer with 6 months of experience building multi-tenant SaaS apps and AI-powered tools with React, Next.js, Node.js, TypeScript and PostgreSQL.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nishtha-portfolio-gamma.vercel.app"),
+  metadataBase: new URL("https://nishthavatsa.vercel.app"),
   title,
   description,
   keywords: [
