@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowRight, FileText } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import AnimatedBackground from "./AnimatedBackground";
@@ -8,10 +5,9 @@ import { Button } from "@/components/ui/button";
 import Container from "@/components/layout/Container";
 import { socials } from "@/data/socials";
 
+// CSS entrance (tw-animate-css) so hero text paints before JS loads
 const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, delay, ease: "easeOut" as const },
+  style: { animationDelay: `${delay}s`, animationFillMode: "both" as const },
 });
 
 export default function Hero() {
@@ -23,35 +19,35 @@ export default function Hero() {
       <AnimatedBackground />
 
       <Container className="py-20">
-        <motion.p {...fadeUp(0)} className="font-mono text-sm text-primary">
+        <p {...fadeUp(0)} className="animate-in fade-in slide-in-from-bottom-4 duration-500 font-mono text-sm text-primary">
           Hi, my name is
-        </motion.p>
+        </p>
 
-        <motion.h1
+        <h1
           {...fadeUp(0.08)}
-          className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl"
+          className="animate-in fade-in slide-in-from-bottom-4 duration-500 mt-3 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl"
         >
           Nishtha Vatsa
-        </motion.h1>
+        </h1>
 
-        <motion.p
+        <p
           {...fadeUp(0.16)}
-          className="mt-3 text-2xl font-semibold text-muted-foreground sm:text-3xl md:text-4xl"
+          className="animate-in fade-in slide-in-from-bottom-4 duration-500 mt-3 text-2xl font-semibold text-muted-foreground sm:text-3xl md:text-4xl"
         >
           Full Stack Developer
-        </motion.p>
+        </p>
 
-        <motion.p
+        <p
           {...fadeUp(0.24)}
-          className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground"
+          className="animate-in fade-in slide-in-from-bottom-4 duration-500 mt-6 max-w-2xl text-lg leading-8 text-muted-foreground"
         >
           I build secure, fast web apps, from multi-tenant SaaS APIs to
           AI-powered tools, with React, Next.js, Node.js and TypeScript.
-        </motion.p>
+        </p>
 
-        <motion.div
+        <div
           {...fadeUp(0.32)}
-          className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
+          className="animate-in fade-in slide-in-from-bottom-4 duration-500 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
         >
           <Button asChild size="lg" className="h-12 rounded-full px-6 text-base font-semibold">
             <a href={socials.resume} target="_blank" rel="noopener noreferrer">
@@ -91,7 +87,7 @@ export default function Hero() {
               <FaLinkedin size={22} />
             </a>
           </div>
-        </motion.div>
+        </div>
       </Container>
     </section>
   );
