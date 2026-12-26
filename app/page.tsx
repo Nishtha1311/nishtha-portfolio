@@ -1,22 +1,26 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/hero/Hero";
-import About from "@/components/about/About";
+import Skills from "@/components/skills/Skills";
+import Education from "@/components/education/Education";
 import Experience from "@/components/experience/Experience";
 import FeaturedProjects from "@/components/projects/FeaturedProjects";
+import Certificates from "@/components/certificates/Certificates";
 import Contact from "@/components/contact/Contact";
 import Footer from "@/components/layout/Footer";
-import Certificates from "@/components/certificates/Certificates";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <FeaturedProjects />
-      <Certificates />
-      <Contact />
+      <main>
+        <Hero />
+        <Skills />
+        <Education />
+        <Experience />
+        <FeaturedProjects />
+        <Certificates />
+        <Contact />
+      </main>
       <Footer />
     </>
   );
