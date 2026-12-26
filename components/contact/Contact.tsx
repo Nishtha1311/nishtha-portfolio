@@ -1,60 +1,53 @@
+import { Mail, FileText } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import Container from "@/components/layout/Container";
+import { Button } from "@/components/ui/button";
+import { socials } from "@/data/socials";
+
+const links = [
+  { label: "LinkedIn", href: socials.linkedin, icon: FaLinkedin },
+  { label: "GitHub", href: socials.github, icon: FaGithub },
+  { label: "Resume", href: socials.resume, icon: FileText },
+];
+
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      className="py-28"
-    >
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="contact" className="py-20 md:py-28">
+      <Container>
+        <div className="mx-auto max-w-2xl rounded-2xl border border-border bg-card/60 px-6 py-12 text-center md:px-12">
+          <p className="font-mono text-sm text-primary">05. Contact</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
+            Let&apos;s Work Together
+          </h2>
+          <p className="mt-4 leading-7 text-muted-foreground">
+            I&apos;m open to Full Stack Developer roles. The fastest way to
+            reach me is email.
+          </p>
 
-        <h2 className="mb-5 text-center text-5xl font-bold">
-          Let&apos;s Connect
-        </h2>
-
-        <p className="mx-auto mb-14 max-w-2xl text-center text-slate-400">
-          I&apos;m currently looking for Full Stack Development opportunities,
-          internships and exciting projects. Feel free to reach out!
-        </p>
-
-        <div className="grid gap-8 md:grid-cols-3">
-
-          <div className="rounded-3xl border border-slate-700 bg-slate-900 p-8">
-            <h3 className="mb-3 text-xl font-semibold">Email</h3>
-
-            <a
-              href="mailto:nishthavatsa@gmail.com"
-              className="text-cyan-400 break-all"
-            >
-              nishthavatsa@gmail.com
+          <Button asChild size="lg" className="mt-8 h-12 rounded-full px-6 text-base font-semibold">
+            <a href={`mailto:${socials.email}`}>
+              <Mail />
+              {socials.email}
             </a>
-          </div>
+          </Button>
 
-          <div className="rounded-3xl border border-slate-700 bg-slate-900 p-8">
-            <h3 className="mb-3 text-xl font-semibold">LinkedIn</h3>
-
-            <a
-              href="https://www.linkedin.com/in/nishtha-vatsa"
-              target="_blank"
-              className="text-cyan-400"
-            >
-              View Profile
-            </a>
-          </div>
-
-          <div className="rounded-3xl border border-slate-700 bg-slate-900 p-8">
-            <h3 className="mb-3 text-xl font-semibold">GitHub</h3>
-
-            <a
-              href="https://github.com/Nishtha1311"
-              target="_blank"
-              className="text-cyan-400"
-            >
-              github.com/Nishtha1311
-            </a>
-          </div>
-
+          <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3">
+            {links.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md text-sm text-muted-foreground transition hover:text-foreground"
+                >
+                  <Icon aria-hidden="true" className="size-4" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-
-      </div>
+      </Container>
     </section>
   );
 }

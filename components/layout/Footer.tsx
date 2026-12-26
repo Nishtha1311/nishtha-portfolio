@@ -1,18 +1,14 @@
+import Container from "./Container";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-800 py-8">
-      <div className="mx-auto max-w-6xl px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-
-        <h3 className="font-semibold">
-          Nishtha Portfolio
-        </h3>
-
-        <p className="text-slate-400 text-sm">
-          © {new Date().getFullYear()} Nishtha Vatsa.
-          Built with Next.js & Tailwind CSS.
-        </p>
-
-      </div>
+    <footer className="border-t border-border py-8">
+      <Container className="flex flex-col items-center justify-between gap-3 text-sm text-muted-foreground sm:flex-row">
+        <p>© {new Date().getFullYear()} Nishtha Vatsa. Built with Next.js &amp; Tailwind CSS.</p>
+        <a href="#home" className="rounded-md transition hover:text-foreground">
+          Back to top ↑
+        </a>
+      </Container>
     </footer>
   );
 }
